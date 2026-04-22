@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Async JS</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .box {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Async Function Output</h2>
+    <div id="output" class="box"></div>
+
+    <script>
+        function fetchNumber() {
+            return new Promise(resolve => {
+                setTimeout(() => resolve(10), 1000);
+            });
+        }
+
+        async function processData() {
+            const num = await fetchNumber();
+            return "Result: " + (num * 3);
+        }
+
+        async function run() {
+            const result = await processData();
+            document.getElementById("output").innerText = result;
+        }
+
+        run();
+    </script>
+
+</body>
+
+</html>
